@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seca ou não?</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,6 +304,18 @@
             border-color: var(--accent);
             color: var(--accent);
         }
+
+        .prefs-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:12px}
+        .prefs-title{font-size:.82rem;font-weight:700;color:var(--text-secondary)}
+        .pref-group{display:flex;flex-direction:column;gap:6px}
+        .pref-label{font-size:.78rem;font-weight:600;color:var(--text-primary)}
+        .pref-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+        .pref-btn{background:var(--bg-input);border:1px solid var(--border-color);color:var(--text-secondary);padding:9px 4px;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit}
+        .pref-btn[aria-pressed="true"]{background:rgba(56,189,248,.16);border-color:var(--accent);color:var(--accent)}
+        button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+        .retry-btn{margin-top:12px;background:var(--accent);border:0;color:#082f49;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer;font-family:inherit}
+        .search-result-item{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(51,65,85,.6);color:var(--text-primary);text-align:left;font-family:inherit}
+        #btn-gps{width:auto;padding:0 12px;font-size:.85rem;font-weight:700}
 
         /* Verdict Hero Card */
         .verdict-card {
@@ -803,7 +815,7 @@
                 <div class="search-input-wrapper">
                     <input type="text" id="city-input" class="search-input" placeholder="Pesquisar localidade (ex: Queluz, Sintra, Porto)..." autocomplete="off">
                 </div>
-                <button id="btn-gps" class="btn-icon" title="Usar a minha localização atual">📍</button>
+                <button type="button" id="btn-gps" class="btn-icon" title="Usar a minha localização atual" aria-label="Usar a minha localização atual">📍 GPS</button>
             </div>
             <div id="search-results" class="search-results"></div>
             <div class="current-location-info">
@@ -819,10 +831,38 @@
                 <span class="offset-target-time" id="target-time-label">Agora</span>
             </div>
             <div class="offset-pills">
-                <button class="offset-pill active" data-offset="0">Agora</button>
-                <button class="offset-pill" data-offset="45">+45m</button>
-                <button class="offset-pill" data-offset="60">+1h</button>
-                <button class="offset-pill" data-offset="120">+2h</button>
+                <button type="button" class="offset-pill active" data-offset="0" aria-pressed="true">Agora</button>
+                <button type="button" class="offset-pill" data-offset="45" aria-pressed="false">+45m</button>
+                <button type="button" class="offset-pill" data-offset="60" aria-pressed="false">+1h</button>
+                <button type="button" class="offset-pill" data-offset="120" aria-pressed="false">+2h</button>
+            </div>
+        </div>
+
+        <div class="prefs-card" aria-label="A tua roupa e o teu estendal">
+            <div class="prefs-title">👕 A tua roupa e o teu estendal</div>
+            <div class="pref-group">
+                <span class="pref-label">Tipo de roupa</span>
+                <div class="pref-options">
+                    <button type="button" class="pref-btn" data-pref="roupa" data-value="leve" aria-pressed="false">Leve</button>
+                    <button type="button" class="pref-btn" data-pref="roupa" data-value="mista" aria-pressed="true">Mista</button>
+                    <button type="button" class="pref-btn" data-pref="roupa" data-value="pesada" aria-pressed="false">Pesada</button>
+                </div>
+            </div>
+            <div class="pref-group">
+                <span class="pref-label">Exposição</span>
+                <div class="pref-options">
+                    <button type="button" class="pref-btn" data-pref="exposicao" data-value="sol" aria-pressed="true">Sol</button>
+                    <button type="button" class="pref-btn" data-pref="exposicao" data-value="sombra" aria-pressed="false">Sombra</button>
+                    <button type="button" class="pref-btn" data-pref="exposicao" data-value="varanda" aria-pressed="false">Varanda fechada</button>
+                </div>
+            </div>
+            <div class="pref-group">
+                <span class="pref-label">Corrente de ar</span>
+                <div class="pref-options">
+                    <button type="button" class="pref-btn" data-pref="corrente" data-value="pouca" aria-pressed="false">Pouca</button>
+                    <button type="button" class="pref-btn" data-pref="corrente" data-value="alguma" aria-pressed="true">Alguma</button>
+                    <button type="button" class="pref-btn" data-pref="corrente" data-value="boa" aria-pressed="false">Boa</button>
+                </div>
             </div>
         </div>
 
@@ -838,15 +878,15 @@
             <div class="legend-grid">
                 <div class="legend-item">
                     <span class="legend-dot" style="background:#10b981;"></span>
-                    <span><strong>Verde:</strong> até 4&nbsp;h</span>
+                    <span><strong>Verde:</strong> janela curta</span>
                 </div>
                 <div class="legend-item">
                     <span class="legend-dot" style="background:#f59e0b;"></span>
-                    <span><strong>Amarelo:</strong> 4 a 6,5&nbsp;h</span>
+                    <span><strong>Amarelo:</strong> pede margem</span>
                 </div>
                 <div class="legend-item">
                     <span class="legend-dot" style="background:#ef4444;"></span>
-                    <span><strong>Vermelho:</strong> +6,5&nbsp;h ou chuva</span>
+                    <span><strong>Vermelho:</strong> longo ou chuva</span>
                 </div>
                 <div class="legend-item">
                     <span>💧 <strong>Humidade</strong> &nbsp;·&nbsp; 💨 <strong>Vento</strong></span>
@@ -865,8 +905,18 @@
             lon: -9.2545,
             name: "Queluz, Lisboa",
             offsetMinutes: 0,
-            weatherData: null
+            weatherData: null,
+            prefs: { roupa: 'mista', exposicao: 'sol', corrente: 'alguma' }
         };
+
+        try {
+            const savedPrefs = JSON.parse(localStorage.getItem('seca_ou_nao_prefs') || 'null');
+            if (savedPrefs) {
+                if (['leve','mista','pesada'].includes(savedPrefs.roupa)) state.prefs.roupa = savedPrefs.roupa;
+                if (['sol','sombra','varanda'].includes(savedPrefs.exposicao)) state.prefs.exposicao = savedPrefs.exposicao;
+                if (['pouca','alguma','boa'].includes(savedPrefs.corrente)) state.prefs.corrente = savedPrefs.corrente;
+            }
+        } catch (e) {}
 
         try {
             const saved = localStorage.getItem('seca_ou_nao_loc');
@@ -894,6 +944,16 @@
             return `${Number(val).toFixed(1).replace('.', ',')} h`;
         }
 
+        // Intervalo honesto em vez de precisão falsa: a meteorologia não sabe
+        // exatamente como a roupa está estendida.
+        function formatInterval(hours) {
+            if (hours > 8.5) return '8 h ou mais';
+            let low = Math.max(1, Math.floor(hours * 0.8));
+            let high = Math.ceil(hours * 1.25);
+            if (high <= low) high = low + 1;
+            return `${low}–${high} h`;
+        }
+
         let lastHourChecked = new Date().getHours();
         function updateLiveClock() {
             const now = new Date();
@@ -919,31 +979,48 @@
 
         offsetPills.forEach(pill => {
             pill.addEventListener('click', () => {
-                offsetPills.forEach(p => p.classList.remove('active'));
+                offsetPills.forEach(p => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
                 pill.classList.add('active');
+                pill.setAttribute('aria-pressed', 'true');
                 state.offsetMinutes = parseInt(pill.dataset.offset, 10);
                 updateTargetTimeLabel();
                 if (state.weatherData) renderDashboard();
             });
         });
 
+        const prefButtons = document.querySelectorAll('.pref-btn');
+        function syncPrefButtons() {
+            prefButtons.forEach(btn => {
+                btn.setAttribute('aria-pressed', String(state.prefs[btn.dataset.pref] === btn.dataset.value));
+            });
+        }
+        prefButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.prefs[btn.dataset.pref] = btn.dataset.value;
+                try { localStorage.setItem('seca_ou_nao_prefs', JSON.stringify(state.prefs)); } catch (e) {}
+                syncPrefButtons();
+                if (state.weatherData) renderDashboard();
+            });
+        });
+        syncPrefButtons();
+
         btnGps.addEventListener('click', () => {
             if (!navigator.geolocation) {
                 alert("O teu navegador não suporta geolocalização.");
                 return;
             }
-            btnGps.textContent = "⏳";
+            btnGps.textContent = "⏳ GPS";
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     state.lat = pos.coords.latitude;
                     state.lon = pos.coords.longitude;
                     state.name = "Localização Atual (GPS)";
                     saveLocation();
-                    btnGps.textContent = "📍";
+                    btnGps.textContent = "📍 GPS";
                     fetchWeather();
                 },
                 () => {
-                    btnGps.textContent = "📍";
+                    btnGps.textContent = "📍 GPS";
                     alert("Não foi possível obter a localização. Verifica as permissões.");
                 }
             );
@@ -970,6 +1047,7 @@
             try {
                 const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=pt&format=json`;
                 const res = await fetch(url);
+                if (!res.ok) throw new Error('Pesquisa indisponível');
                 const data = await res.json();
                 if (!data.results || data.results.length === 0) {
                     searchResultsEl.innerHTML = `<div class="search-result-item">Sem resultados encontrados</div>`;
@@ -979,10 +1057,10 @@
                 searchResultsEl.innerHTML = data.results.map(item => {
                     const sub = [item.admin1, item.country].filter(Boolean).join(', ');
                     return `
-                        <div class="search-result-item" data-lat="${item.latitude}" data-lon="${item.longitude}" data-name="${item.name}${item.admin1 ? ', ' + item.admin1 : ''}">
+                        <button type="button" class="search-result-item" data-lat="${item.latitude}" data-lon="${item.longitude}" data-name="${item.name}${item.admin1 ? ', ' + item.admin1 : ''}">
                             <strong>${item.name}</strong>
                             <span class="search-result-sub">${sub}</span>
-                        </div>
+                        </button>
                     `;
                 }).join('');
                 searchResultsEl.classList.add('active');
@@ -1000,6 +1078,14 @@
                 });
             } catch (err) {
                 console.error(err);
+                searchResultsEl.innerHTML = `
+                    <div class="search-result-item">
+                        <strong>Não foi possível pesquisar agora.</strong>
+                        <span class="search-result-sub">Verifica a ligação à internet.</span>
+                        <button type="button" class="retry-btn" id="retry-search">Tentar outra vez</button>
+                    </div>`;
+                searchResultsEl.classList.add('active');
+                document.getElementById('retry-search')?.addEventListener('click', () => searchCities(query));
             }
         }
 
@@ -1041,24 +1127,30 @@
                     `&timezone=auto&forecast_days=4`;
 
                 const res = await fetch(url);
+                if (!res.ok) throw new Error('Meteorologia indisponível');
                 const data = await res.json();
+                if (!data.hourly?.time?.length || !data.daily?.time?.length) {
+                    throw new Error('Dados de meteorologia incompletos');
+                }
                 state.weatherData = data;
                 renderDashboard();
             } catch (err) {
                 console.error(err);
                 appContentEl.innerHTML = `
-                    <div class="verdict-card status-red">
-                        <div class="verdict-headline">Erro ao carregar meteorologia</div>
-                        <p class="verdict-message" style="margin-top:8px;">Verifica a ligação à internet e tenta novamente.</p>
+                    <div class="verdict-card status-red" role="alert">
+                        <div class="verdict-headline">Não foi possível carregar a meteorologia</div>
+                        <p class="verdict-message" style="margin-top:8px;">Verifica a ligação à internet e tenta outra vez. A app não fica a carregar para sempre.</p>
+                        <button type="button" class="retry-btn" id="retry-weather">Tentar outra vez</button>
                     </div>
                 `;
+                document.getElementById('retry-weather')?.addEventListener('click', fetchWeather);
             }
         }
 
         // Fórmula afinada: fração de secagem por hora (1.0 = roupa 100% seca numa hora)
         function hourlyDryingRate(temp, humidity, wind, precipProb, precip, isDay, uvIndex) {
             if (precip > 0.2 || precipProb >= 60) {
-                return { rate: 0.015, rainRisk: true };
+                return { rate: 0.015, rainRisk: true, rainWarning: true, precipProb };
             }
 
             const es = 6.112 * Math.exp((17.67 * temp) / (temp + 243.5));
@@ -1092,9 +1184,20 @@
                 rate *= 0.75;
             }
 
+            // A roupa e o estendal do Cláudio entram no cálculo.
+            const roupaFactor = { leve: 1.35, mista: 1, pesada: 0.62 }[state.prefs.roupa] || 1;
+            const correnteFactor = { pouca: 0.78, alguma: 1, boa: 1.28 }[state.prefs.corrente] || 1;
+            let exposicaoFactor = 1;
+            if (state.prefs.exposicao === 'sombra') exposicaoFactor = 0.78;
+            if (state.prefs.exposicao === 'varanda') exposicaoFactor = 0.58;
+            if (state.prefs.exposicao === 'sol' && isDay) exposicaoFactor = 1.12;
+            rate *= roupaFactor * correnteFactor * exposicaoFactor;
+
             return {
-                rate: Math.max(0.04, Math.min(0.55, rate)),
-                rainRisk: precipProb >= 50
+                rate: Math.max(0.025, Math.min(0.85, rate)),
+                rainRisk: false,
+                rainWarning: precipProb >= 50,
+                precipProb
             };
         }
 
@@ -1102,6 +1205,8 @@
             let accumulated = 0;
             let elapsedHours = 0;
             let rainRisk = false;
+            let rainWarning = false;
+            let maxRainProb = 0;
 
             for (let i = startIndex; i < hourly.time.length; i++) {
                 const step = hourlyDryingRate(
@@ -1114,7 +1219,13 @@
                     hourly.uv_index ? hourly.uv_index[i] : 0
                 );
 
-                if (step.rainRisk) rainRisk = true;
+                // Chuva depois de a roupa estar praticamente seca não condena
+                // a janela; só conta se apanhar a roupa ainda molhada.
+                if (accumulated < 0.85) {
+                    if (step.rainRisk) rainRisk = true;
+                    if (step.rainWarning) rainWarning = true;
+                    maxRainProb = Math.max(maxRainProb, step.precipProb || 0);
+                }
 
                 const needed = 1 - accumulated;
                 if (step.rate >= needed) {
@@ -1132,8 +1243,10 @@
             }
 
             return {
-                hours: Number(elapsedHours.toFixed(1)),
-                rainRisk
+                hours: elapsedHours,
+                rainRisk,
+                rainWarning,
+                maxRainProb
             };
         }
 
@@ -1141,43 +1254,40 @@
         // Verde: <= 4,0 h
         // Amarelo: > 4,0 h até 6,5 h
         // Vermelho: > 6,5 h (ou risco de chuva)
-        function classifyHours(hours, rainRisk, slot) {
+        function classifyHours(hours, rainRisk, slot, rainWarning = false) {
+            const interval = formatInterval(hours);
             if (rainRisk || hours > 6.5) {
-                const hoursLabel = hours > 8.5 ? "> 8 h" : `~${formatPtHours(hours)}`;
                 const reason = rainRisk
-                    ? "Há probabilidade de chuva ao longo do período de secagem."
-                    : `Devido à humidade (${slot.humidity}%) e ao pouco vento (${slot.wind} km/h), a roupa pode não secar até amanhã.`;
-
+                    ? 'Há chuva provável antes de a roupa estar seca.'
+                    : `Com ${slot.humidity}% de humidade e vento de ${slot.wind} km/h, a secagem fica longa demais.`;
                 return {
                     tier: 'bad',
                     statusClass: 'status-red',
-                    badge: '● Vermelho · +6,5 h',
-                    shortLabel: hoursLabel,
-                    headline: 'Difícil secar hoje',
-                    message: `${reason} Estender agora arrasta o processo para o cair da noite.`,
-                    note: 'Se puderes, espera por horas com mais sol e corrente de ar ou opta por estender dentro de casa.'
+                    badge: '● Vermelho · não compensa',
+                    shortLabel: interval,
+                    headline: 'Difícil secar nesta janela',
+                    message: `${reason} Estimativa: ${interval}.`,
+                    note: 'Se puderes, espera por horas com mais sol e corrente de ar ou estende dentro de casa.'
                 };
             }
-
-            if (hours <= 4.0) {
+            if (hours <= 4.0 && !rainWarning) {
                 return {
                     tier: 'good',
                     statusClass: 'status-green',
-                    badge: '● Verde · ≤ 4 h',
-                    shortLabel: `~${formatPtHours(hours)}`,
+                    badge: '● Verde · boa janela',
+                    shortLabel: interval,
                     headline: 'Boa janela para estender',
-                    message: `Com ${slot.temp}°C, ${slot.humidity}% de humidade e evolução do tempo, a roupa deve secar em cerca de ${formatPtHours(hours)}.`,
+                    message: `Com ${slot.temp}°C e ${slot.humidity}% de humidade, a roupa deve secar em ${interval}.`,
                     note: 'Espaça bem as peças no estendal para facilitar a circulação de ar.'
                 };
             }
-
             return {
                 tier: 'risk',
                 statusClass: 'status-amber',
-                badge: '● Amarelo · 4–6,5 h',
-                shortLabel: `~${formatPtHours(hours)}`,
-                headline: 'Seca, mas pede margem',
-                message: `Com ${slot.humidity}% de humidade e vento de ${slot.wind} km/h, a secagem deve levar cerca de ${formatPtHours(hours)}.`,
+                badge: '● Amarelo · com margem',
+                shortLabel: interval,
+                headline: rainWarning ? 'Seca, mas vigia a chuva' : 'Seca, mas pede margem',
+                message: `Com ${slot.humidity}% de humidade e vento de ${slot.wind} km/h, a secagem deve levar ${interval}.${rainWarning ? ' Há alguma probabilidade de chuva antes de estar seca.' : ''}`,
                 note: 'Aproveita as horas de maior calor/sol e evita deixar peças grossas muito tarde.'
             };
         }
@@ -1188,12 +1298,6 @@
 
             const now = new Date();
             const targetTime = new Date(now.getTime() + state.offsetMinutes * 60000);
-
-            if (data.daily.sunrise && data.daily.sunset && data.daily.sunrise[0] && data.daily.sunset[0]) {
-                const sr = data.daily.sunrise[0].split('T')[1]?.slice(0, 5) || '--:--';
-                const ss = data.daily.sunset[0].split('T')[1]?.slice(0, 5) || '--:--';
-                sunTimesEl.textContent = `🌅 ${sr} · 🌇 ${ss}`;
-            }
 
             let startIdx = 0;
             let bestDiff = Infinity;
@@ -1208,6 +1312,12 @@
 
             const targetDatePrefix = data.hourly.time[startIdx].split('T')[0];
             const dailyIdx = data.daily.time.indexOf(targetDatePrefix);
+            const sunIdx = dailyIdx !== -1 ? dailyIdx : 0;
+            if (data.daily.sunrise?.[sunIdx] && data.daily.sunset?.[sunIdx]) {
+                const sr = data.daily.sunrise[sunIdx].split('T')[1]?.slice(0, 5) || '--:--';
+                const ss = data.daily.sunset[sunIdx].split('T')[1]?.slice(0, 5) || '--:--';
+                sunTimesEl.textContent = `🌅 ${sr} · 🌇 ${ss}`;
+            }
             const dayRainProb = Math.round(
                 dailyIdx !== -1
                     ? (data.daily.precipitation_probability_max[dailyIdx] || 0)
@@ -1225,23 +1335,32 @@
             };
 
             const sim = simulateDryingFromIndex(data.hourly, startIdx);
-            const verdict = classifyHours(sim.hours, sim.rainRisk, slot);
+            const verdict = classifyHours(sim.hours, sim.rainRisk, slot, sim.rainWarning);
 
             let bestWindowStart = null;
             let bestWindowHours = Infinity;
+            let bestWindowScore = Infinity;
+            let bestWindowRain = false;
             const limit24 = Math.min(data.hourly.time.length - 1, startIdx + 24);
             for (let i = startIdx; i <= limit24; i++) {
                 const hSim = simulateDryingFromIndex(data.hourly, i);
-                if (hSim.hours < bestWindowHours) {
+                // Rapidez não chega: chuva antes de secar penaliza a janela.
+                const score = hSim.hours
+                    + (hSim.rainRisk ? 6 : 0)
+                    + (hSim.rainWarning ? 2 : 0)
+                    + ((hSim.maxRainProb || 0) / 100) * 2;
+                if (score < bestWindowScore) {
+                    bestWindowScore = score;
                     bestWindowHours = hSim.hours;
                     bestWindowStart = data.hourly.time[i];
+                    bestWindowRain = hSim.rainRisk || hSim.rainWarning;
                 }
             }
 
-            let bestWindowText = 'Sem janela favorável hoje';
+            let bestWindowText = 'Sem janela favorável nas próximas 24 h';
             if (bestWindowStart) {
                 const hStart = bestWindowStart.split('T')[1]?.slice(0, 5) || '--:--';
-                bestWindowText = `Por volta das ${hStart} (~${formatPtHours(bestWindowHours)})`;
+                bestWindowText = `Por volta das ${hStart} (${formatInterval(bestWindowHours)}${bestWindowRain ? ' · atenção à chuva' : ' · sem chuva provável'})`;
             }
 
             const hourlyItemsHtml = [];
@@ -1256,7 +1375,7 @@
                 const hDay = data.hourly.is_day[i];
                 const hSim = simulateDryingFromIndex(data.hourly, i);
                 const hSlot = { temp: hTemp, humidity: hHum, wind: hWind };
-                const hVerdict = classifyHours(hSim.hours, hSim.rainRisk, hSlot);
+                const hVerdict = classifyHours(hSim.hours, hSim.rainRisk, hSlot, hSim.rainWarning);
 
                 const tierClass = hVerdict.tier === 'good' ? 'is-good' : (hVerdict.tier === 'risk' ? 'is-risk' : 'is-bad');
                 const selectedClass = i === startIdx ? 'is-selected' : '';
@@ -1275,7 +1394,6 @@
 
             const weekdayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
             const threeDayHtml = [];
-            const daysCount = Math.min(3, data.daily.time.length);
 
             const periodConfigs = [
                 { label: 'Manhã', hourStr: 'T09:', fallbackOffset: 9,  hint: '09:00' },
@@ -1283,7 +1401,7 @@
                 { label: 'Noite', hourStr: 'T20:', fallbackOffset: 20, hint: '20:00' }
             ];
 
-            for (let d = 0; d < daysCount; d++) {
+            for (let d = 0; d < data.daily.time.length && threeDayHtml.length < 3; d++) {
                 const dateObj = new Date(data.daily.time[d] + 'T12:00:00');
                 const dayLabel = d === 0 ? 'Hoje' : (d === 1 ? 'Amanhã' : weekdayNames[dateObj.getDay()]);
                 const dateSub = dateObj.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' });
@@ -1293,7 +1411,12 @@
                 const rainMax = Math.round(data.daily.precipitation_probability_max[d] || 0);
                 const dayPrefix = data.daily.time[d];
 
-                const periodsHtml = periodConfigs.map(cfg => {
+                const visiblePeriods = periodConfigs.filter(cfg => {
+                    const periodTime = new Date(`${dayPrefix}T${cfg.hint}:00`);
+                    return periodTime.getTime() > now.getTime();
+                });
+                if (!visiblePeriods.length) continue;
+                const periodsHtml = visiblePeriods.map(cfg => {
                     let pIdx = data.hourly.time.findIndex(t => t.startsWith(`${dayPrefix}${cfg.hourStr}`));
                     if (pIdx === -1) {
                         pIdx = Math.min(data.hourly.time.length - 1, d * 24 + cfg.fallbackOffset);
@@ -1305,7 +1428,7 @@
                         humidity: Math.round(data.hourly.relative_humidity_2m[pIdx] || 70),
                         wind: Math.round(data.hourly.wind_speed_10m[pIdx] || 6)
                     };
-                    const pVerdict = classifyHours(pSim.hours, pSim.rainRisk, pSlot);
+                    const pVerdict = classifyHours(pSim.hours, pSim.rainRisk, pSlot, pSim.rainWarning);
                     const pTierClass = pVerdict.tier === 'good' ? 'is-good' : (pVerdict.tier === 'risk' ? 'is-risk' : 'is-bad');
 
                     return `
