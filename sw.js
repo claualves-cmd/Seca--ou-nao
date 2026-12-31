@@ -1,4 +1,4 @@
-const CACHE = 'jornal-do-tempo-v3';
+const CACHE = 'jornal-do-tempo-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
